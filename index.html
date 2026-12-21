@@ -4,57 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schiffe versenken</title>
-<meta name="claude:search" content="Schiffe versenken gegen den Computer als installierbare Web-App (PWA). Man platziert fünf Schiffe auf einem 10×10-Raster und schießt abwechselnd mit der KI auf das gegnerische Feld, in drei Schwierigkeitsstufen. Meeresgrünes Spielbrett mit grauen Schiffsrümpfen, roten Treffern und weißen Fehlschüssen. Auch bekannt als Battleship oder Seeschlacht.">
-<meta name="theme-color" content="#0c4553">
+<meta name="claude:search" content="Schiffe versenken gegen den Computer als installierbare Web-App (PWA). Man platziert fünf Schiffe auf einem 10×10-Raster und schießt abwechselnd mit der KI auf das gegnerische Feld, in drei Schwierigkeitsstufen. Titelbild mit Schlachtschiff im Gefecht auf stürmischer See, Spielbrett im Look von genieteten Stahlplatten mit orangefarbenen Treffern. Auch zu zweit über zwei Handys per QR-Kopplung spielbar. Auch bekannt als Battleship oder Seeschlacht.">
+<meta name="theme-color" content="#0f161a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="img/title.webp" as="image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
-  --sea:#0c4553; --deep:#08323d; --water:#14627a; --grid:#1d7891;
-  --ink:#eef6f7; --mute:#9cc3cb; --hull:#d6dee2; --hull2:#a9b8bf;
-  --hit:#ff5a36; --fire:#ffd166; --ok:#7ee0b0;
+  --deep:#0f161a; --panel:#232c31; --water:#1b3642; --grid:#2c4d5b;
+  --ink:#eef2f4; --mute:#a7b4ba; --hull:#d3d9dc; --hull2:#8b979e;
+  --hit:#ff6a1a; --fire:#ffc24a; --ok:#8fd0a8;
+  --rivet:radial-gradient(circle at 11px 11px,#a9b3b8 0 2px,#3b454a 2.6px,#0000 3.6px),
+          radial-gradient(circle at calc(100% - 11px) 11px,#a9b3b8 0 2px,#3b454a 2.6px,#0000 3.6px),
+          radial-gradient(circle at 11px calc(100% - 11px),#a9b3b8 0 2px,#3b454a 2.6px,#0000 3.6px),
+          radial-gradient(circle at calc(100% - 11px) calc(100% - 11px),#a9b3b8 0 2px,#3b454a 2.6px,#0000 3.6px);
+  --plate:var(--rivet),linear-gradient(165deg,#3b474e 0%,#262f34 55%,#1c2327 100%);
+  --steel:linear-gradient(#5c6970,#343e44);
+  --flame:linear-gradient(#ff9440,#d4470e);
 }
 *{box-sizing:border-box;min-width:0}
 html{background:var(--deep)}
 body{
-  margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;
-  background:radial-gradient(120% 70% at 50% 0%,#136072 0%,var(--sea) 45%,var(--deep) 100%) fixed;
+  margin:0;color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;
+  background:linear-gradient(#0c1215d9,#0b1013f5 60%),url(img/title-s.webp) center top/cover fixed,var(--deep);
   padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
   -webkit-tap-highlight-color:transparent;
 }
-header{max-width:1000px;margin:0 auto 10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between}
-h1{font:400 clamp(30px,6vw,46px)/1.05 "Black Ops One",Impact,sans-serif;margin:0;letter-spacing:.5px}
-h2{font:500 15px/1.2 Rubik,sans-serif;margin:0 0 8px;color:var(--mute)}
-.score{color:var(--mute);font-size:14px}
+header{max-width:1000px;margin:0 auto 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;justify-content:space-between}
+h1{
+  font:400 clamp(30px,6vw,48px)/1.05 "Russo One",Impact,sans-serif;margin:0;text-transform:uppercase;
+  background:linear-gradient(#fbfcfc,#c3cbcf 46%,#7b858b 54%,#dfe4e6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #6b3412) drop-shadow(0 4px 10px #000c);
+}
+h2{font:400 15px/1.2 "Russo One",sans-serif;margin:0 0 10px;color:#c9d1d5}
+.score{color:var(--mute);font-size:15px}
 .score b{color:var(--ink)}
 #status{
-  max-width:1000px;margin:0 auto 14px;padding:12px 16px;border-radius:12px;
-  background:var(--deep);font-weight:500;font-size:17px;min-height:50px;
-  border-left:6px solid var(--grid);transition:border-color .2s;
+  max-width:1000px;margin:0 auto 14px;padding:12px 16px;border-radius:10px;
+  background:linear-gradient(165deg,#323d43,#1d2428);border:1px solid #4e5a61;font-weight:600;font-size:18px;min-height:50px;
+  border-left:6px solid #6d7b83;box-shadow:inset 0 1px 0 #ffffff1f,0 8px 24px #0009;transition:border-color .2s;
 }
-#status.me{border-color:var(--ok)}#status.ai{border-color:var(--fire)}#status.bad{border-color:var(--hit)}
+#status.me{border-left-color:var(--ok)}#status.ai{border-left-color:var(--fire)}#status.bad{border-left-color:var(--hit)}
 main{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px 26px;align-items:start}
-section.side{background:color-mix(in srgb,var(--deep) 70%,transparent);border-radius:16px;padding:14px}
+section.side{background:var(--plate);border:1px solid #535f66;border-radius:12px;padding:16px 16px 14px;box-shadow:inset 0 1px 0 #ffffff26,0 14px 36px #000a}
 .board{
   display:grid;grid-template-columns:repeat(11,minmax(0,1fr));width:100%;max-width:470px;margin:0 auto;
   aspect-ratio:1;user-select:none;touch-action:manipulation;
 }
-.lbl{display:grid;place-items:center;font-size:clamp(10px,2.6vw,13px);color:var(--mute);font-weight:500}
+.lbl{display:grid;place-items:center;font:400 clamp(10px,2.6vw,13px) "Russo One",sans-serif;color:var(--mute)}
 .cell{
   position:relative;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:default;
-  background:var(--water);box-shadow:inset 0 0 0 .5px var(--grid);
+  background:radial-gradient(120% 120% at 30% 20%,#244654,var(--water));box-shadow:inset 0 0 0 .5px var(--grid);
 }
 .cell:focus-visible{outline:3px solid var(--fire);outline-offset:-3px;z-index:2}
 #foe.live .cell.open{cursor:crosshair}
-#foe.live .cell.open:hover{background:#1b7690}
+#foe.live .cell.open:hover{background:#2b5566;box-shadow:inset 0 0 0 2px #ff944080}
 .cell::before,.cell::after{content:"";position:absolute;pointer-events:none}
 /* Schiffsrumpf */
 .ship::before{background:linear-gradient(var(--hull),var(--hull2));inset:20% 0}
@@ -64,84 +76,103 @@ section.side{background:color-mix(in srgb,var(--deep) 70%,transparent);border-ra
 .ship.v.bow::before{top:8%;border-radius:50% 50% 0 0}
 .ship.v.stern::before{bottom:10%;border-radius:0 0 18% 18%}
 .ship.h.bow.stern::before,.ship.v.bow.stern::before{border-radius:40%}
-.ship.sunk::before{background:#56666d}
-.ship.ghost::before{opacity:.55}
+.ship.sunk::before{background:#3e474c}
+.ship.ghost::before{opacity:.5}
+.ship.act::before{background:linear-gradient(#ffd08a,#e8892f)}
 /* Treffer / Fehlschuss */
-.hit::after{inset:22%;border-radius:50%;background:radial-gradient(circle,var(--fire) 0 28%,var(--hit) 30% 100%);box-shadow:0 0 10px var(--hit)}
-.sunk.hit::after{background:radial-gradient(circle,#ffb199 0 20%,#c23b1f 24%);box-shadow:none}
-.miss::after{inset:36%;border-radius:50%;background:#e9f3f5;opacity:.9}
-.blk::after{inset:44%;border-radius:50%;background:#e9f3f5;opacity:.35}
+.hit::after{inset:16%;border-radius:50%;background:radial-gradient(circle,#fff3c4 0 14%,var(--fire) 24%,var(--hit) 52%,#ff6a1a00 72%);box-shadow:0 0 14px 2px #ff6a1aaa}
+.sunk.hit::after{inset:24%;background:radial-gradient(circle,#ffb27a 0 16%,#b8380c 26% 60%,#0000 72%);box-shadow:0 0 6px #000}
+.miss::after{inset:34%;border-radius:50%;background:radial-gradient(circle,#fff 0 35%,#dfe9ee 45%,#dfe9ee00 72%)}
+.blk::after{inset:44%;border-radius:50%;background:#dfe9ee;opacity:.3}
 .last{box-shadow:inset 0 0 0 3px var(--fire)}
-.cell.boom::after{animation:boom .45s ease-out}
-@keyframes boom{from{transform:scale(2.2);opacity:.2}to{transform:scale(1);opacity:1}}
+.cell.boom::after{animation:boom .5s ease-out}
+@keyframes boom{from{transform:scale(2.6);opacity:.2;filter:brightness(2)}to{transform:scale(1);opacity:1;filter:none}}
 /* Platzierungsvorschau */
-.prev{background:#2a9a7a}.prev.bad{background:#9b3b2c}
+.prev{background:#3d6b4f}.prev.bad{background:#7a2f18}
 #mine.place .cell{cursor:pointer}
-.fleet{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}
+.fleet{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;padding:0;list-style:none;font-size:15px;color:var(--mute)}
 .fleet li{display:flex;align-items:center;gap:6px}
 .fleet i{display:flex;gap:2px}
 .fleet i b{width:10px;height:10px;border-radius:2px;background:var(--hull)}
-.fleet i b.x{background:var(--hit)}
-.fleet li.down{text-decoration:line-through;opacity:.55}
-.fleet li.down i b{background:#56666d}
+.fleet i b.x{background:var(--hit);box-shadow:0 0 5px var(--hit)}
+.fleet li.down{text-decoration:line-through;opacity:.5}
+.fleet li.down i b{background:#4a545a;box-shadow:none}
 /* Aufbau */
 #setup{display:grid;gap:12px}
 .dock{display:flex;flex-wrap:wrap;gap:8px}
 .chip{
-  display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid transparent;
-  background:var(--water);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;
+  display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:8px;border:2px solid #4c585f;
+  background:#182024;color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer;box-shadow:inset 0 2px 6px #0008;
 }
 .chip i{display:flex;gap:2px}.chip i b{width:12px;height:12px;border-radius:2px;background:var(--hull)}
-.chip[aria-pressed=true]{border-color:var(--fire)}
-.chip:disabled{opacity:.35;cursor:default}
+.chip[aria-pressed=true]{border-color:var(--hit);box-shadow:0 0 0 1px var(--hit),0 0 12px #ff6a1a66}
+.chip:disabled{opacity:.3;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button.btn{
-  min-height:44px;padding:8px 16px;border-radius:10px;border:0;font:500 15px Rubik,sans-serif;cursor:pointer;
-  background:#1f7a8c;color:var(--ink);
+  min-height:46px;padding:8px 18px;border-radius:8px;font:600 16px Barlow,sans-serif;cursor:pointer;color:var(--ink);
+  background:var(--steel);border:1px solid #8794a0;box-shadow:inset 0 1px 0 #ffffff45,inset 0 -2px 0 #0005,0 3px 8px #0008;
+  text-shadow:0 1px 1px #0009;
 }
-button.btn:hover{filter:brightness(1.12)}
-button.btn.go{background:var(--hit);color:#fff;font-weight:700}
-button.btn:disabled{opacity:.4;cursor:default;filter:none}
+button.btn:hover{filter:brightness(1.15)}
+button.btn:active{transform:translateY(1px)}
+button.btn.go{background:var(--flame);border-color:#ffb27a;color:#fff;font:400 16px "Russo One",sans-serif;text-transform:uppercase}
+button.btn:disabled{opacity:.4;cursor:default;filter:none;transform:none}
 button:focus-visible{outline:3px solid var(--fire);outline-offset:2px}
-.seg{display:inline-flex;background:var(--deep);border-radius:10px;padding:3px}
-.seg button{min-height:38px;padding:4px 12px;border:0;border-radius:8px;background:none;color:var(--mute);font:500 14px Rubik,sans-serif;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--water);color:var(--ink)}
-.hint{font-size:14px;color:var(--mute);margin:0}
+.seg{display:inline-flex;background:#141b1f;border:1px solid #3e494f;border-radius:9px;padding:3px;box-shadow:inset 0 2px 6px #000a}
+.seg button{min-height:40px;padding:4px 13px;border:0;border-radius:6px;background:none;color:var(--mute);font:600 15px Barlow,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--steel);color:var(--ink);box-shadow:inset 0 1px 0 #ffffff40}
+.hint{font-size:15px;color:var(--mute);margin:0}
 .hide{display:none!important}
-/* Endbildschirm */
-.modal{position:fixed;inset:0;display:grid;place-items:center;background:#0009;padding:20px;z-index:10}
-.modal .card{background:var(--sea);border-radius:18px;padding:26px 24px;max-width:400px;max-height:100%;overflow:auto;width:100%;text-align:center;box-shadow:0 20px 60px #000a}
-.modal h3{font:400 38px/1.05 "Black Ops One",Impact,sans-serif;margin:0 0 10px}
+/* Dialoge */
+.modal{position:fixed;inset:0;display:grid;place-items:center;background:#05080acc;padding:20px;z-index:10}
+.modal .card{background:var(--plate);border:1px solid #5d6a72;border-radius:14px;padding:28px 24px 24px;max-width:400px;max-height:100%;overflow:auto;width:100%;text-align:center;box-shadow:inset 0 1px 0 #ffffff2e,0 24px 70px #000}
+.modal h3{
+  font:400 40px/1.05 "Russo One",Impact,sans-serif;margin:0 0 12px;text-transform:uppercase;
+  background:linear-gradient(#fbfcfc,#c3cbcf 46%,#7b858b 54%,#dfe4e6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 #6b3412)
+}
 .modal p{margin:0 0 14px;color:var(--mute)}
-#overC{font-size:14px}
-.qr{background:#fff;border-radius:12px;padding:6px;width:min(100%,300px);margin:0 auto 12px}
+#overC{font-size:15px}
+.qr{background:#fff;border-radius:10px;padding:6px;width:min(100%,300px);margin:0 auto 12px;box-shadow:0 0 0 3px #59666d}
 .qr svg{display:block;width:100%;height:auto}
-.cam{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#000;margin:0 0 12px}
+.cam{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#000;margin:0 0 12px;border:2px solid #59666d}
 .stack-btns{display:grid;gap:8px;margin:0 0 14px}
 .modal details{margin:4px 0 14px;text-align:start}
-.modal summary{cursor:pointer;color:var(--mute);font-size:14px;padding:8px 0}
-.modal textarea{width:100%;font:13px/1.4 ui-monospace,monospace;border-radius:8px;border:1px solid var(--grid);background:var(--deep);color:var(--ink);padding:8px;margin:0 0 8px}
+.modal summary{cursor:pointer;color:var(--mute);font-size:15px;padding:8px 0}
+.modal textarea{width:100%;font:13px/1.4 ui-monospace,monospace;border-radius:8px;border:1px solid #4e5a61;background:#121a1e;color:var(--ink);padding:8px;margin:0 0 8px}
 #pairMsg{color:var(--fire)}
 #pairMsg:empty{display:none}
-.ship.act::before{background:linear-gradient(#ffe8a8,#f0c050)}
+/* Titelbild */
+#title{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:hidden;background:var(--deep)}
+#title::before{content:"";position:absolute;inset:-40px;background:url(img/title-s.webp) center/cover;filter:blur(24px) brightness(.45)}
+.poster{position:relative;height:100dvh;width:min(100vw,calc(100dvh * 1080 / 1920));container-type:size}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#play{
+  position:absolute;left:50%;top:85.2cqh;width:25.8cqh;height:8.4cqh;transform:translateX(-50%);
+  border:0;border-radius:1.2cqh;background:transparent;cursor:pointer;font-size:0;
+  transition:box-shadow .2s;
+}
+#play:hover,#play:focus-visible{outline:none;box-shadow:0 0 0 .35cqh #ffb27a,0 0 3cqh #ff6a1acc}
+#title.out{animation:fade .45s ease-in forwards}
+@keyframes fade{to{opacity:0;transform:scale(1.04)}}
 .bar{display:flex;flex-wrap:wrap;gap:8px}
 .bar .btn{flex:1 1 auto}
 .touch{display:none}
 @media (hover:none){.touch{display:inline}.kbd{display:none}}
 button{touch-action:manipulation}
 @media (max-width:700px){
-  body{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  body{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));background-attachment:scroll}
   header{margin-bottom:8px}
-  h1{font-size:28px}
-  .score{font-size:13px}
-  #status{position:sticky;top:max(6px,env(safe-area-inset-top));z-index:5;font-size:15px;padding:10px 12px;min-height:0;margin-bottom:10px;box-shadow:0 6px 18px #0006}
+  h1{font-size:27px}
+  .score{font-size:14px}
+  #status{position:sticky;top:max(6px,env(safe-area-inset-top));z-index:5;font-size:16px;padding:10px 12px;min-height:0;margin-bottom:10px}
   main{gap:12px}
-  section.side{padding:10px;border-radius:14px}
-  .fleet{font-size:13px;gap:4px 10px}
-  .chip{padding:6px 10px;font-size:13px}
-  body.ph-setup{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-  body.ph-setup .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:var(--deep);box-shadow:0 -6px 20px #0007}
-  body.ph-setup .bar .btn{flex:1 1 0;padding:8px 6px}
+  section.side{padding:12px 10px 10px}
+  .fleet{font-size:14px;gap:4px 10px}
+  .chip{padding:6px 10px;font-size:14px}
+  body.ph-setup{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  body.ph-setup .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:linear-gradient(#2b353a,#161d21);border-top:1px solid #56636b;box-shadow:0 -8px 24px #000a}
+  body.ph-setup .bar .btn{flex:1 1 0;padding:8px 6px;font-size:15px}
   body.ph-setup footer{display:none}
   /* Im Spiel: eigenes Feld kompakt neben der Flottenliste */
   body.ph-play #mineSide,body.ph-over #mineSide{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:6px 12px;align-items:start}
@@ -149,10 +180,16 @@ button{touch-action:manipulation}
   body.ph-play #myFleet,body.ph-over #myFleet{flex-direction:column;margin:0}
 }
 footer{max-width:1000px;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
-@media (prefers-reduced-motion:reduce){.cell.boom::after{animation:none}#status{transition:none}}
+@media (prefers-reduced-motion:reduce){.cell.boom::after,#title.out{animation:none}#status{transition:none}}
 </style>
 </head>
 <body>
+<div id="title" role="dialog" aria-modal="true" aria-label="Titelbild">
+  <div class="poster">
+    <img src="img/title.webp" alt="Schiffe versenken: ein Schlachtschiff feuert auf stürmischer See, umgeben von brennenden Schiffen und Flugzeugen. Darunter die Schaltfläche Jetzt spielen.">
+    <button id="play">Jetzt spielen</button>
+  </div>
+</div>
 <header>
   <h1>Schiffe versenken</h1>
   <div class="score" id="score"></div>
@@ -841,6 +878,17 @@ function again() {
 }
 $('newGame').onclick = again;
 $('again').onclick = again;
+
+/* ---------- Titelbild ---------- */
+function hideTitle() {
+  const t = $('title');
+  if (t.classList.contains('hide')) return;
+  t.classList.add('out');
+  setTimeout(() => t.classList.add('hide'), matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450);
+}
+$('play').onclick = hideTitle;
+addEventListener('keydown', e => { if (e.key === 'Enter' && !$('title').classList.contains('hide') && document.activeElement !== $('play')) hideTitle(); });
+$('play').focus({preventScroll: true});
 
 /* ---------- Start ---------- */
 function start(saved) {

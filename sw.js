@@ -1,6 +1,6 @@
 // Service Worker: speichert die App für Offline-Nutzung (Cache first).
-const CACHE = 'schiffe-v3';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './net.js', './lib/qrcode.js', './lib/jsQR.js'];
+const CACHE = 'schiffe-v4';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './net.js', './lib/qrcode.js', './lib/jsQR.js', './img/title.webp', './img/title-s.webp', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
